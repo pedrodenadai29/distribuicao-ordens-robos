@@ -1,210 +1,116 @@
-# 🤖 Distribuição de Ordens de Produção para Robôs de Solda
+# Distribuição de Ordens de Produção para Robôs de Solda
 
-Este projeto em Python automatiza a distribuição de ordens de produção entre robôs industriais com base nos tempos de execução e regras específicas de alocação. O sistema gera um relatório de perfil de carga em PDF, incluindo gráficos, estatísticas e os detalhes de cada ordem processada.
+Ferramentas em Python para distribuir ordens de produção entre robôs de solda, gerar relatórios diários de ocupação e acompanhar historicamente o percentual de ordens direcionadas à automação.
 
----
+## Visão geral
 
-## ⚙️ Como Funciona?
+O projeto possui dois scripts complementares:
 
-1. 📂 **Leitura dos arquivos**
-   
-   - Lê uma planilha de programação `.ods` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/distribuicao-ordens-robos/blob/main/ORDENS-REFERENTE-A-17.04.2025.ods)) com as ordens de produção, referenciando códigos de itens montados e soldados manualmente e em robôs (arquivo gerado automaticamente pelo sistema APS Drummer com data futura de 3 dias úteis — ou seja, a data do arquivo será a data atual + 3 dias úteis, desconsiderando sábados e domingos).
+1. **`Relatorio-das-Ordens-dos-Robos.py`** — lê a programação de ordens e o cadastro de peças, identifica as ordens compatíveis com robôs e distribui a carga entre os equipamentos configurados.
+2. **`Grafico-da-Utilizacao-dos-Robos.py`** — lê os relatórios PDF diários, extrai o percentual de ordens alocadas aos robôs e gera um gráfico histórico.
 
-   ![Prévia da Planilha .ods](https://github.com/azedokilmi/distribuicao-ordens-robos/raw/main/preview-ods.png)
+### Distribuição diária
 
-   - Lê um `.csv` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/distribuicao-ordens-robos/blob/main/pecas-robo.csv)) com todas as peças catalogadas que são feitas apenas nos robôs de solda e seus respectivos tempos de fabricação, incluindo pré-montagem e solda.
-  
-    ![Prévia do Arquivo .csv](https://github.com/azedokilmi/distribuicao-ordens-robos/raw/main/preview-csv.png)
+- Considera nove robôs configurados no código, com regras de direcionamento para equipamentos específicos e robôs gerais.
+- Agrupa ordens semelhantes e distribui a carga dos robôs gerais pelo menor tempo acumulado.
+- Considera **528 minutos disponíveis por robô/dia**.
+- Mantém ordens não alocadas quando não há capacidade suficiente ou quando a ordem não pode ser direcionada conforme as regras configuradas.
+- Gera um gráfico de tempo trabalhado e ocioso e um relatório PDF com ordens alocadas, ordens não alocadas e resumo da programação.
 
-3. 🧠 **Processamento**
-   
-   - Filtra ordens válidas conforme as peças cadastradas. Se a ordem no `.ods` possuir um código presente no `.csv`, ela é reconhecida como feita no robô e será processada.
-     
-   - Agrupa ordens semelhantes para otimizar a distribuição da produção.
-     
-   - Distribui as ordens entre os robôs considerando:
-     
-     - Robôs específicos para determinadas peças
-       
-     - Robôs genéricos com balanceamento de carga
-       
-     - Tempo total de trabalho diário (528 minutos)
+### Análise histórica
 
-5. 📊 **Relatório**
-   
-   - Geração de um gráfico de tempo trabalhado e ocioso por robô (perfil de carga).
-     
-   - Criação de um PDF com:
-     
-     - Ordens alocadas por robô
-       
-     - Ordens não alocadas
-       
-     - Resumo estatístico completo
+O segundo script percorre os PDFs de uma pasta, identifica a data no nome do arquivo e extrai o percentual informado no resumo do relatório. O gráfico apresenta os valores históricos, média móvel de sete relatórios, tendência linear, maior valor e menor valor.
 
-7. 📈 Análise Histórica dos Relatórios Diários
+## Arquivos do projeto
 
-   Desde o mês de novembro de 2024, venho gerando esse relatório de perfil de carga diariamente a partir do script de distribuição de ordens para robôs, que permite monitorar o comportamento de alocação ao longo do tempo. Cada relatório gerado inclui gráficos e informações sobre o tempo trabalhado e ocioso de cada robô, bem como a quantidade de ordens realizadas manualmente ou com auxílio do robô.
-   
-   A partir desses relatórios diários, faço uma análise contínua sobre o desempenho dos robôs, identificando tendências e problemas recorrentes a partir de um gráfico que compila o resultado em porcentagem da utilização dos robôs na fabricação das peças, pois quanto mais trabalho automatizado, melhor o desempenho e eficiência da fábrica (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/distribuicao-ordens-robos/blob/main/Grafico-da-Utilizacao-dos-Robos.png)).
+| Arquivo | Finalidade |
+| --- | --- |
+| `Relatorio-das-Ordens-dos-Robos.py` | Distribuição diária e geração do PDF. |
+| `Grafico-da-Utilizacao-dos-Robos.py` | Consolidação histórica dos PDFs e gráfico de tendência. |
+| `pecas-robo.csv` | Exemplo do cadastro de peças e tempos por unidade. |
+| `ORDENS-REFERENTE-A-17.04.2025.ods` | Exemplo de arquivo de programação ODS. |
+| `previa-ods.png`, `previa-csv.png`, `previa-pdf.png` | Imagens de referência das entradas e do relatório. |
 
-   ![Gráfico da Utilização dos Robôs](https://github.com/azedokilmi/distribuicao-ordens-robos/raw/main/Grafico-da-Utilizacao-dos-Robos.png)
-   
-   Para executar o arquivo de atualização (realizado diariamente) do gráfico de tendência dos relatórios é necessário:
+## Entradas e formato esperado
 
-   1. **Agrupar os relatórios**:
-   Crie uma pasta chamada '**relatorios-robo**' e coloque todos os relatórios gerados dentra dela.
+### Cadastro de peças — CSV
 
-   2. **Execute o programa**: No terminal (ou prompt de comando), navegue até a área de trabalho onde o arquivo `.py` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/distribuicao-ordens-robos/blob/main/Grafico-da-Utilizacao-dos-Robos.py)) deve estar localizado e execute o comando abaixo:
+O script principal lê um CSV separado por ponto e vírgula, com os cabeçalhos:
 
-   Após a execução do script, os arquivos de saída serão gerados na mesma pasta onde o programa foi executado.
-   
-   ```bash
-   python Grafico-da-utilizacao-dos-robos.py
-   ```
-   A seguir, explico como é feita essa análise:
-   
-   - Verificação das Ordens Processadas
-     
-     - Ordens automatizadas: São aquelas que foram atribuídas aos robôs automaticamente pelo sistema de alocação, de acordo com a programação do APS Drummer e o tempo de produção
-   
-     - Ordens manuais: São aquelas que foram atribuídas ao trabalho manual pelo sistema de alocação, de acordo com a programação do APS Drummer e o tempo de produção (normalmente devido a complexidade da peça ou falta de infraestrutura para realizar a solda no robô)
-   
-   - Análise Comportamental dos Robôs
-   
-     - Comportamento diário: Verifico como as ordens são distribuídas entre os robôs e se algum robô está sendo sobrecarregado com ordens ou se está subutilizado. Essa análise é crucial para ajustar a carga de trabalho e evitar falhas ou gargalos
-   
-     - Robôs subutilizados: Identifico se algum robô está frequentemente ocioso, o que pode indicar que ele não está sendo alocado corretamente ou que há capacidade excessiva para o volume de produção
-   
-     - Robôs sobrecarregados: Verifico se algum robô está atingindo seu limite de tempo diário (528 minutos), o que indica que ele está sobrecarregado e pode precisar de redistribuição de tarefas para evitar falhas de produção ou atraso
-   
-   - Análise de Tendências
-   
-     - Aumento de ordens manuais: Através dos relatórios diários, posso identificar se há um aumento no número de ordens sendo feitas manualmente, o que pode indicar a necessidade de ajustes na programação do sistema APS Drummer ou na alocação dos robôs
-   
-     - Impacto de mudanças nas ordens: Quando há uma mudança significativa na programação ou um aumento da demanda, essa análise ajuda a entender como os robôs estão lidando com essas alterações, fornecendo informações valiosas para otimização futura
-   
-   - Ajustes e Recomendações
-   
-     - Com base na análise histórica, recomendo ajustes nas regras de alocação, como reconfigurar a distribuição de tarefas entre robôs específicos e genéricos, ajustar os tempos de alocação ou mesmo redistribuir a carga de trabalho manual para evitar falhas na produção
+~~~csv
+id;tempo
+357079113;480
+357366105;480
+~~~
 
-8. 🎯 **Análise complementar de desempenho dos robôs**
+- `id`: código do item, tratado como texto para preservar zeros à esquerda.
+- `tempo`: tempo de fabricação por unidade, em minutos.
 
-   Além da alocação automatizada, este projeto permite uma análise técnica aprofundada da performance de cada robô, baseada nas informações presentes no gráfico e no relatório gerado. Esses dados fornecem uma visão estratégica para tomada de decisão em engenharia de produção.
+O arquivo de exemplo versionado chama-se `pecas-robo.csv`, mas o código procura `peças_robô.csv` na Área de Trabalho do usuário. Antes de executar, copie o exemplo para a Área de Trabalho e renomeie-o exatamente para `peças_robô.csv`, ou ajuste a constante `CAMINHO_CSV` no script.
 
-   Os principais pontos analisáveis incluem:
-   
-   - 🧮 Tempo médio de execução por ordem
-   
-   Permite identificar se há robôs enfrentando ordens mais complexas ou demoradas.
-   
-   Fórmula sugerida:
+### Programação — ODS
 
-   Fórmula: tempo total trabalhado do robô / número de ordens atribuídas ao robô
-   
-   - ⚠️ Alocação de tarefas críticas
-   
-   Avalia quantos robôs operaram próximos do limite diário de tempo (528 minutos), o que pode indicar risco de sobrecarga ou necessidade de redistribuição futura.
-   
-   - 📊 Eficiência operacional
-   
-   Compara o tempo útil de trabalho com o tempo ocioso.
-   
-   Fórmula: eficiência (%) = (tempo trabalhado / 528) × 100
-   
-   Ajuda a visualizar quais robôs estão subutilizados ou operando no limite.
-   
-   - 🧩 Balanceamento entre os robôs
-   
-   Verifica se a carga está sendo bem distribuída ou se há tendência de concentração em robôs genéricos ou específicos. Esse dado pode orientar ajustes nas regras de alocação ou até mesmo na configuração do parque fabril.
-   
-   - 🔎 Análise dos códigos mais recorrentes
-   
-   A repetição de determinados códigos de peça pode sugerir uma padronização crescente ou um pico na demanda de itens específicos, orientando decisões de estoque, setup ou abastecimento.
+O arquivo ODS deve conter, na primeira planilha, as colunas `item`, `Descrição`, `Qt. Ordem` e `Início`. O script calcula uma data três dias úteis à frente e procura um arquivo com o padrão:
 
----
+~~~text
+ORDENS REFERENTE A DD.MM.YYYY.ods
+~~~
 
-## 🚀 Passo a Passo da Execução
+O caminho do ODS está fixado no código em `C:\Users\pcicilini.CORP\Desktop`. O arquivo de exemplo do repositório usa hífens no nome; para execução, renomeie a cópia conforme o padrão acima e ajuste o caminho no script se o usuário ou diretório forem diferentes.
 
-### 📁 Preparar os Arquivos
+## Instalação
 
-⚠️ Ambos os arquivos devem estar na **área de trabalho**:
+Requer Python e as bibliotecas utilizadas pelos dois scripts:
 
-- `pecas-robo.csv`
-  
-  → Deve conter duas colunas:
+~~~bash
+python -m venv .venv
+.venv\\Scripts\\activate
+pip install pandas matplotlib fpdf pyexcel-ods PyPDF2 numpy
+~~~
 
-  - `id` → código da peça
-    
-  - `tempo` → tempo por peça em minutos
+## Executar a distribuição diária
 
-- `ORDENS-REFERENTE-A-XX.XX.XXXX.ods`
-  
-  → Gerado automaticamente pelo APS Drummer com base em **3 dias úteis à frente**.
+1. Prepare o CSV e o ODS nos caminhos e nomes esperados.
+2. Ajuste no código os caminhos absolutos que ainda apontam para `C:\Users\pcicilini.CORP\Desktop`, caso necessário.
+3. Execute:
 
----
+~~~bash
+python Relatorio-das-Ordens-dos-Robos.py
+~~~
 
-### ▶️ Rodar o Programa
+O script gera na Área de Trabalho configurada:
 
-Para rodar o programa, siga os passos abaixo:
+- `Tempo_Robôs_DD_MM_YYYY.png` — gráfico de ocupação dos robôs.
+- `Peças_e_Componentes_Relatório_Ordens_DD_MM_YYYY.pdf` — relatório diário.
 
-1. **Tenha o Python instalado**  
-   Recomendado: Python 3.8+
+Os caminhos de saída também estão fixados no código e precisam ser ajustados em outro computador.
 
-2. **Instale as dependências do projeto** (caso ainda não tenha feito):
-   Abra o terminal (ou o prompt de comando) e execute o seguinte comando para instalar as bibliotecas necessárias:
+## Executar a análise histórica
 
-   ```bash
-   pip install pandas matplotlib fpdf pyexcel-ods
-   ```
+1. Crie a pasta `relatorios-robo` no caminho configurado no script.
+2. Coloque nela os PDFs diários gerados pelo primeiro script. Os nomes precisam conter a data no formato `DD_MM_YYYY`.
+3. Ajuste `folder_path` no script para o diretório correto.
+4. Execute:
 
-3. **Execute o programa**:
-  
-   No terminal (ou prompt de comando), navegue até a área de trabalho onde o arquivo `.py` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/distribuicao-ordens-robos/blob/main/Relatorio-das-Ordens-dos-Robos.py)) deve estar localizado e execute o comando abaixo:
-   
-   Após a execução do script, os arquivos de saída serão gerados na mesma pasta onde o programa foi executado.
-   
-   ```bash
-   python Relatorio-das-Ordens-dos-Robos.py
-   ```
+~~~bash
+python Grafico-da-Utilizacao-dos-Robos.py
+~~~
 
-5. **🖱️ Executável OneFile (.exe)**
+O gráfico consolidado será salvo na Área de Trabalho como `Grafico-da-Utilização-dos-Robos.png`.
 
-   Para facilitar o uso diário e tornar o processo mais prático, foi gerado um executável "onefile" (.exe) que pode ser rodado diretamente com dois cliques, sem a necessidade de abrir o prompt de comando ou programas de codagem como JupyterLab ou VS Code.
+## Referências visuais
 
-   📂 O arquivo `.exe` está localizado na área de trabalho do Windows, e ao executá-lo, o processo funciona normalmente como se estivesse rodando o script `.py`.
+![Exemplo da planilha ODS](previa-ods.png)
 
-## 📂 O que será Gerado
+![Exemplo do cadastro CSV](previa-csv.png)
 
-Após rodar o programa, os seguintes arquivos serão gerados:
+![Exemplo do relatório PDF](previa-pdf.png)
 
-- 📄 **Relatório em PDF**
-  
-  Relatório completo com gráficos e alocações (👉 [Clique aqui para visualizar o relatório em PDF](https://github.com/azedokilmi/distribuicao-ordens-robos/raw/main/Pecas-e-Componentes-Relatorio-Ordens-11-04-2025.pdf)).
-  
-  ![Prévia do Relatório em PDF](https://github.com/azedokilmi/distribuicao-ordens-robos/raw/main/preview-pdf.png)
+![Histórico de utilização dos robôs](Grafico-da-Utilizacao-dos-Robos.png)
 
-- 📈 **Gráfico de Tempo dos Robôs**
-  
-  Gráfico de barras mostrando o tempo trabalhado e o tempo ocioso por robô (👉 [Clique aqui para visualizar o gráfico em PNG](https://github.com/azedokilmi/distribuicao-ordens-robos/blob/main/Tempo-Robos-11-04-2025.png)).
-  
-  ![Gráfico de Tempo dos Robôs - 11/04/2025](https://github.com/azedokilmi/distribuicao-ordens-robos/raw/main/Tempo-Robos-11-04-2025.png)
+## Premissas e limitações
 
-## 💡 Ideias Futuras
-
-Interface gráfica (GUI) para facilitar o apontamento e visualização dos dados.
-
-Geração de arquivos via navegador (aplicação web).
-
-Integração com banco de dados para atualização automática.
-
-API REST para integrar o sistema com ERPs como SAP.
-
-Envio automático diário da programação específica para os robôs.
-
-Automação com dashboards interativos (Dash, Power BI etc.) ou sistemas integrados de monitoramento.
-
-## ✍️ Autor
-
-Feito com dedicação por Pedro Cicilini de Nadai 💪\
-GitHub: [@azedokilmi](https://github.com/azedokilmi)
+- Os robôs, tempos por peça, regras de direcionamento, robôs inativos e capacidade diária são parametrizados diretamente no código.
+- A distribuição é baseada nas regras atuais do script e nos tempos cadastrados; não representa uma integração em tempo real com o APS ou ERP.
+- Os caminhos de entrada e saída possuem referências locais específicas do Windows e precisam ser configurados antes de executar em outro ambiente.
+- O CSV de exemplo é uma base de referência. Atualize-o com os códigos e tempos vigentes antes de utilizar o resultado no planejamento.
