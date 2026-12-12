@@ -43,7 +43,7 @@ id;tempo
 357366105;480
 ~~~
 
-- `id`: código do item, tratado como texto para preservar zeros à esquerda.
+- `id`: código do item. O script converte o valor para texto após a leitura; como o Pandas pode inferir números antes dessa conversão, códigos com zeros à esquerda devem ser tratados com cuidado. Para preservá-los com garantia, altere a leitura para `pd.read_csv(caminho_csv, delimiter=';', dtype={'id': str})`.
 - `tempo`: tempo de fabricação por unidade, em minutos.
 
 O arquivo de exemplo versionado chama-se `pecas-robo.csv`, mas o código procura `peças_robô.csv` na Área de Trabalho do usuário. Antes de executar, copie o exemplo para a Área de Trabalho e renomeie-o exatamente para `peças_robô.csv`, ou ajuste a constante `CAMINHO_CSV` no script.
