@@ -1,5 +1,7 @@
 # Distribuição de Ordens de Produção para Robôs de Solda
 
+**Visibilidade:** pública · **Branch principal:** `main` · **Categoria:** ferramenta Python de manufatura e análise
+
 Ferramentas em Python para distribuir ordens de produção entre robôs de solda, gerar relatórios diários de ocupação e acompanhar historicamente o percentual de ordens direcionadas à automação.
 
 ## Visão geral
