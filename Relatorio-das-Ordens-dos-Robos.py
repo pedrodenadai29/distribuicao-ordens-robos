@@ -136,7 +136,7 @@ def minutos_para_hms(minutos):
 
 def carregar_pecas_robo(caminho_csv):
     """Carrega e processa o arquivo CSV com as peças do robô."""
-    df = pd.read_csv(caminho_csv, delimiter=';')
+    df = pd.read_csv(caminho_csv, delimiter=';', dtype={'id': str})
     df['id'] = df['id'].astype(str)
     df['tempo'] = df['tempo'].astype(int)
     return df.to_dict(orient='records')
