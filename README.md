@@ -1,5 +1,9 @@
 # Distribuição de Ordens de Produção para Robôs de Solda
 
+**Demonstração:** Scripts Python locais com exemplos CSV e ODS sintéticos.
+
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/distribuicao-ordens-robos/actions)
+
 Ferramentas em Python para distribuir ordens de produção entre robôs de solda, gerar relatórios diários de ocupação e acompanhar historicamente o percentual de ordens direcionadas à automação. A publicação utiliza exemplos sintéticos.
 
 ## Funcionalidades
