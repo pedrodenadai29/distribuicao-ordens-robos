@@ -142,7 +142,8 @@ def plot_percentages(data_points):
     plt.xticks(rotation=45, ha="right")  # Rotacionar os rótulos do eixo X
     
     # Caminho para salvar o gráfico na área de trabalho
-    desktop_path = os.path.join(os.path.expanduser("~"), "Desktop")
+    desktop_path = os.environ.get('ROBOS_DIRETORIO', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dados'))
+    os.makedirs(desktop_path, exist_ok=True)
     save_path = os.path.join(desktop_path, "Grafico-da-Utilização-dos-Robos.png")
     plt.savefig(save_path, dpi=300, bbox_inches="tight", facecolor='lightgray')  # Salvar com fundo cinza e 300 DPI
     logging.info(f"Gráfico salvo em: {save_path}")
@@ -150,7 +151,8 @@ def plot_percentages(data_points):
     # plt.show()
 
 # Caminho para a pasta com os PDFs
-folder_path = r"C:\Users\pcicilini.CORP\Desktop\relatorios-robo"
+folder_path = os.environ.get('ROBOS_RELATORIOS', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dados'))
+os.makedirs(folder_path, exist_ok=True)
 
 # Processar os PDFs e obter as porcentagens ordenadas por data
 data_points = process_pdfs_in_folder(folder_path)

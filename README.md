@@ -29,9 +29,8 @@ O segundo script percorre os PDFs de uma pasta, identifica a data no nome do arq
 | --- | --- |
 | `Relatorio-das-Ordens-dos-Robos.py` | Distribuição diária e geração do PDF. |
 | `Grafico-da-Utilizacao-dos-Robos.py` | Consolidação histórica dos PDFs e gráfico de tendência. |
-| `pecas-robo.csv` | Exemplo do cadastro de peças e tempos por unidade. |
+| `pecas-robo.csv` | Exemplo sintético do cadastro de peças e tempos por unidade. |
 | `ORDENS-REFERENTE-A-17.04.2025.ods` | Exemplo de arquivo de programação ODS. |
-| `previa-ods.png`, `previa-csv.png`, `previa-pdf.png` | Imagens de referência das entradas e do relatório. |
 
 ## Entradas e formato esperado
 
@@ -58,7 +57,7 @@ O arquivo ODS deve conter, na primeira planilha, as colunas `item`, `Descrição
 ORDENS REFERENTE A DD.MM.YYYY.ods
 ~~~
 
-O caminho do ODS está fixado no código em `C:\Users\pcicilini.CORP\Desktop`. O arquivo de exemplo do repositório usa hífens no nome; para execução, renomeie a cópia conforme o padrão acima e ajuste o caminho no script se o usuário ou diretório forem diferentes.
+O caminho do ODS está fixado no código em `./dados`. O arquivo de exemplo do repositório usa hífens no nome; para execução, renomeie a cópia conforme o padrão acima e ajuste o caminho no script se o usuário ou diretório forem diferentes.
 
 ## Instalação
 
@@ -73,7 +72,7 @@ pip install pandas matplotlib fpdf pyexcel-ods PyPDF2 numpy
 ## Executar a distribuição diária
 
 1. Prepare o CSV e o ODS nos caminhos e nomes esperados.
-2. Ajuste no código os caminhos absolutos que ainda apontam para `C:\Users\pcicilini.CORP\Desktop`, caso necessário.
+2. Ajuste no código os caminhos absolutos que ainda apontam para `./dados`, caso necessário.
 3. Execute:
 
 ~~~bash
@@ -102,13 +101,9 @@ O gráfico consolidado será salvo na Área de Trabalho como `Grafico-da-Utiliza
 
 ## Referências visuais
 
-![Exemplo da planilha ODS](previa-ods.png)
 
-![Exemplo do cadastro CSV](previa-csv.png)
 
-![Exemplo do relatório PDF](previa-pdf.png)
 
-![Histórico de utilização dos robôs](Grafico-da-Utilizacao-dos-Robos.png)
 
 ## Premissas e limitações
 
@@ -116,3 +111,9 @@ O gráfico consolidado será salvo na Área de Trabalho como `Grafico-da-Utiliza
 - A distribuição é baseada nas regras atuais do script e nos tempos cadastrados; não representa uma integração em tempo real com o APS ou ERP.
 - Os caminhos de entrada e saída possuem referências locais específicas do Windows e precisam ser configurados antes de executar em outro ambiente.
 - O CSV de exemplo é uma base de referência. Atualize-o com os códigos e tempos vigentes antes de utilizar o resultado no planejamento.
+
+## Publicação segura — 13/12/2026
+
+Os arquivos de entrada incluídos nesta versão contêm somente exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Gráficos e relatórios podem ser gerados localmente com os exemplos. Dados reais devem ficar em pasta local ignorada pelo Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
+
+`ROBOS_CSV`, `ROBOS_ODS`, `ROBOS_DIRETORIO` e `ROBOS_RELATORIOS` permitem configurar entradas e saídas. Sem configuração, são usados os exemplos sintéticos versionados; saídas ficam em `dados/`. Códigos e nomes de robôs da demonstração foram substituídos de forma consistente.

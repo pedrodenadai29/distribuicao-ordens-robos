@@ -14,3 +14,11 @@ relatorios-robo/
 Thumbs.db
 .vscode/
 .idea/
+
+# Dados e saídas locais
+dados/
+config.local.*
+*.sqlite
+*.sqlite3
+*.db
+backups/
