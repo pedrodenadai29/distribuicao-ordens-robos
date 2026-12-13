@@ -1,0 +1,6 @@
+pandas
+matplotlib
+fpdf
+pyexcel-ods
+PyPDF2
+numpy
