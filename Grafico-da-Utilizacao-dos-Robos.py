@@ -1,7 +1,7 @@
 import os
 import re
 import logging
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 import matplotlib.pyplot as plt
 from datetime import datetime
 import numpy as np
