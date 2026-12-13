@@ -37,7 +37,7 @@ id;tempo
 900004605;6
 ~~~
 
-- `id`: código do item. O script converte o valor para texto após a leitura. Códigos com zeros à esquerda podem perder esses zeros se a leitura inferir um tipo numérico; para preservá-los com garantia, a leitura deverá ser ajustada futuramente para `dtype={'id': str}`.
+- `id`: código do item, lido como texto para preservar zeros à esquerda no CSV. Códigos no ODS devem ser armazenados como texto na origem; zeros perdidos em células numéricas não são recuperados.
 - `tempo`: tempo de fabricação por unidade, em minutos.
 
 ### Programação (ODS)
@@ -55,7 +55,7 @@ python -m venv .venv
 Ative-o no Windows (Prompt de Comando): `.venv\Scripts\activate.bat`. No Linux/macOS: `source .venv/bin/activate`.
 
 ~~~bash
-python -m pip install pandas matplotlib fpdf pyexcel-ods PyPDF2 numpy
+python -m pip install -r requirements.txt
 ~~~
 
 ## Configuração dos caminhos
@@ -81,8 +81,8 @@ python Relatorio-das-Ordens-dos-Robos.py
 
 Arquivos de saída:
 
-- `Tempo_Robôs_DD_MM_YYYY.png`: gráfico de ocupação.
-- `Peças_e_Componentes_Relatório_Ordens_DD_MM_YYYY.pdf`: relatório diário.
+- `Tempo_Robos_DD_MM_YYYY.png`: gráfico de ocupação.
+- `Pecas_e_Componentes_Relatorio_Ordens_DD_MM_YYYY.pdf`: relatório diário.
 
 ### Análise histórica
 
