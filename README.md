@@ -46,7 +46,7 @@ A primeira planilha deve conter as colunas `item`, `Descrição`, `Qt. Ordem` e 
 
 ## Requisitos e instalação
 
-Python e as bibliotecas utilizadas pelos dois scripts. Crie um ambiente virtual:
+Python 3.10 ou superior (requisito do leitor `pypdf`) e as bibliotecas utilizadas pelos dois scripts. O leitor PDF anterior, PyPDF2, foi substituído pela biblioteca mantida `pypdf`. Crie um ambiente virtual:
 
 ~~~bash
 python -m venv .venv
